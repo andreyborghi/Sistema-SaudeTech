@@ -1,0 +1,15 @@
+# Blueprint do Render (opcional).
+# Permite criar o serviço automaticamente em "New > Blueprint".
+# A chave OPENAI_API_KEY NÃO fica aqui — é definida como secret no painel.
+services:
+  - type: web
+    name: visa-portal
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/contrato-social/health
+    envVars:
+      - key: OPENAI_MODEL
+        value: gpt-5.4-mini
+      - key: OPENAI_API_KEY
+        sync: false   # definir manualmente no painel do Render (secret)
